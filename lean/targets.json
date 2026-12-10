@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062852-F5FE-KuConjecture56HypercubeMaximumDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 2$ and every positive integer dimension $d$, the maximum density of a saturated configuration for monochromatic $k$-in-a-row on the ordinary board $[k]^d$ is conjectured to satisfy $D(k,[k]^d)=1-\\frac{2}{k}$.",
+          "title": "Ku's Conjecture 5.6 on maximum density in ordinary hypercubes",
+          "value": "The conjecture asks whether every ordinary hypercube attains the density upper bound from axis-parallel lines when full diagonals also constrain the configurations."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$ 和每个正整数维数 $d$，猜想普通棋盘 $[k]^d$ 上单色 $k$ 连珠的饱和配置满足最大密度等式 $D(k,[k]^d)=1-\\frac{2}{k}$。",
+          "title": "Ku 猜想 5.6（普通超立方体的最大饱和密度）",
+          "value": "这条猜想询问，在完整对角线也约束配置的情况下，每个普通超立方体是否都能达到由轴平行线推出的密度上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kuo-Han Ku"
+        ],
+        "locator": "arXiv:2606.12880v1, §5.1.2, Conjecture 5.6, printed and PDF p. 21.",
+        "path": "README.md",
+        "prior_credit": "Kuo-Han Ku gives the upper bound $1-\\frac{2}{k}$ in §4.1 and describes constructions attaining it in §5.1.2 for $d=2$ and when $k$ is even with $k/2$ coprime to $d!$. The fixed TrureTuring formalization gives $D(3,[3]^3)\\le \\frac{8}{27}<\\frac13$, which refutes the universal equality.",
+        "revision": "899623bded9eba4cf7674a303a03d932a57d04df",
+        "sha256": "4cfe8a8876fa347ca1fc647dee0b68b392290202ce22e54bcca867af8c9f3ff0"
+      },
+      "state": "preparing",
+      "target_digest": "6f0eb576b83e8a2e45d32297d07c33c618c7ac3262ede03b3c04bf9aa6316f1e"
+    }
+  }
 }
