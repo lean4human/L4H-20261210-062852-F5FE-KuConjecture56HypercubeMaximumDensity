@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper writes d ∈ ℕ. Its full-line partition in §4.1 uses positive dimension. At d = 0 the singleton board has no nonzero direction and its maximum density is one.",
+      "clause": "parameters",
+      "conclusion": "For each admitted pair the remaining target asserts the existence of a saturated maximizer with the specified density.",
+      "definitions": "In this board, k is both the side length and the full line length, while d counts the coordinate positions.",
+      "dependencies": "The partition in §4.1, p. 15, and its upper bound fix the positive-dimensional interpretation used in the frozen statement.",
+      "hypotheses": "The conditions 2 ≤ k and 1 ≤ d express the parameter range in the frozen English and Chinese statements.",
+      "nonvacuity": "The range contains k = 2 and d = 1, and it also contains the counterexample parameters k = 3 and d = 3.",
+      "quantifiers": "The frozen statement and Lean quantify universally over each integer k at least two and each positive integer dimension d.",
+      "scope_and_credit": "Ku proposes the equality in Conjecture 5.6. TrureTuring’s counterexample uses positive dimension three even though its universal claim allows zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d = 1 this is the single row of k points, and for k = 2 each coordinate has exactly two labels.",
+      "clause": "ordinary-board",
+      "conclusion": "There are k choices independently at each coordinate, so the board has k^d points, which is the density denominator.",
+      "definitions": "The map a ↦ (i ↦ a i + 1) identifies labels in Fin k with the integers from 1 through k, as used in OnLine.",
+      "dependencies": "Definition 2.2 supplies the standard rectangular board. All its d side lengths specialize to k in Conjecture 5.6.",
+      "hypotheses": "Ordinary boards use coordinate labels and integer arithmetic as in Definition 2.2. The line condition stays inside the board.",
+      "nonvacuity": "The product is finite and contains the point with every coordinate label equal to one in paper coordinates.",
+      "quantifiers": "For each admitted k and d, a point specifies one integer board label at every one of the d coordinate positions.",
+      "scope_and_credit": "The ordinary hypercube is the board in Ku’s §5.1.2. The paper’s toric board is a separate construction in Definition 2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative and mixed signs cover ordinary diagonals and reversed traversals. Two traversals of the same point set impose the same constraint.",
+      "clause": "full-lines",
+      "conclusion": "The t.val values are 0 through k minus one. A coordinate with nonzero direction distinguishes them, yielding exactly k points on the line.",
+      "definitions": "The signed direction is nonzero and has entries −1, 0 or 1. OnLine identifies membership by existence of a common integer parameter t for all coordinates.",
+      "dependencies": "Definition 2.2 gives the signed line in integer coordinates. ValidLine and OnLine together implement its bounds and incidence.",
+      "hypotheses": "The bounds 1 ≤ s i + t.val * v i and s i + t.val * v i ≤ k keep the line inside the board. At t = 0 they also give the base-point condition.",
+      "nonvacuity": "For every admitted pair a full axis line exists by varying one coordinate and fixing the other labels at one.",
+      "quantifiers": "The configuration condition ranges over every pair of base and direction vectors satisfying ValidLine. Validity checks every t and every coordinate.",
+      "scope_and_credit": "Ku’s ordinary board includes axis and diagonal directions. Definition 2.2 gives the toric board its own line family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Definition 2.1 introduces near lines for k ≥ 3, and the paper’s k ≥ 2 range uses the same two-omissions rule at k = 2. There the cap is zero.",
+      "clause": "near-line-avoidance",
+      "conclusion": "If the filter has at least k minus one points, a subset of that size is a near line contained in S. Every contained near line forces that same lower count.",
+      "definitions": "The filtered Finset counts selected line points. Each line has k distinct points, so the upper bound k minus two is equivalent to leaving at least two points out.",
+      "dependencies": "Definitions 2.1 and 2.4 give the near-line rule. The fixed KuGeometry.gsource_config_iff explicitly proves the equivalence for k ≥ 2.",
+      "hypotheses": "The equivalence uses k ≥ 2 and the full-line cardinality k. It therefore applies throughout the parameters of the frozen target.",
+      "nonvacuity": "The empty configuration satisfies every line bound. Every individual point lies on an axis line, so at k = 2 the empty configuration is the sole configuration.",
+      "quantifiers": "The forbidden event is containment of any subset with k minus one points from any full line in the selected configuration S.",
+      "scope_and_credit": "The near-line avoidance rule is Ku’s, and the upstream equivalence theorem formalizes its finite-cardinality expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 2 the sole configuration is empty and is saturated. In general the definition also admits maximal configurations of different sizes.",
+      "clause": "saturation",
+      "conclusion": "The implication to equality excludes all proper configuration extensions, exactly the inclusion maximality of Definition 2.4.",
+      "definitions": "IsSaturated asserts that S is a configuration and that any containing configuration T is equal to S.",
+      "dependencies": "The saturation predicate uses the line-based configuration definition and matches KuGeometry.GSaturated by unfolding the definitions.",
+      "hypotheses": "The quantified competitors T meet IsConfiguration, and the hypothesis S ⊆ T compares them in the inclusion order.",
+      "nonvacuity": "The empty configuration starts the finite inclusion poset, which has a maximal element because the board is finite.",
+      "quantifiers": "For each configuration S, Lean tests every other configuration T on the same board that contains S.",
+      "scope_and_credit": "Ku defines saturation by inclusion in Definition 2.4. The separate cardinality comparison in the final target expresses the maximum from Definition 2.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two saturated maximizers can differ as sets. The reciprocal cardinality inequalities still make their densities equal.",
+      "clause": "attained-maximum",
+      "conclusion": "The witness S gives attainment and the inequality T.card ≤ S.card gives the maximum bound over the whole saturated family.",
+      "definitions": "Definition 2.6 takes the maximum of the densities of saturated configurations, with the common positive denominator |B| = k^d.",
+      "dependencies": "Definition 2.6 supplies the maximum objective. The upstream theorem KuGeometry.density_maximum_attained provides the witness and universal bound.",
+      "hypotheses": "The board is finite and nonempty, and k ≥ 2 makes its real density denominator strictly positive.",
+      "nonvacuity": "A finite nonempty configuration family has a largest-cardinality element. Such an element is saturated and supplies a maximum over saturated sets.",
+      "quantifiers": "For each permitted k and d the target chooses one saturated S and compares its cardinality against that of every saturated competitor T.",
+      "scope_and_credit": "Ku asks for the maximum saturated density. Question 5.7 concerns the distinct classification of configurations attaining the minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ku reports planar attainment and attainment for even k with k/2 coprime to d!. The positive-dimensional (3,3) instance lies outside those regimes.",
+      "clause": "density-equality",
+      "conclusion": "The Lean equality asserts attainment of the exact value 1 − 2/k for the maximum denoted by D(k,[k]^d) in the paper.",
+      "definitions": "The real left side is the witness cardinality divided by k raised to d, and the right side is one minus the real quotient two over k.",
+      "dependencies": "The exact equality is Conjecture 5.6 on p. 21. Section 4.1 provides its upper-bound motivation and does not supply general attainment.",
+      "hypotheses": "The parameter bounds and the saturation and maximum clauses apply to the same board and witness used in the real equality.",
+      "nonvacuity": "The maximum exists independently of the equality. At (3,3) the conjecture requires 1/3 and the fixed result supplies a strict smaller upper value.",
+      "quantifiers": "The equality holds inside the universal k and d quantifiers and refers to the existential saturated maximizer with its universal comparison.",
+      "scope_and_credit": "Ku is credited with the conjecture and the cited special cases. KuGeometry.exact_real_event and KuGeometry.result are the fixed TrureTuring disproof evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "40277ab673de00eac916910006a28f72ebacea4ae5dd3077382651b1dff0c2b7",
+  "repository": "lean4human/L4H-20261210-062852-F5FE-KuConjecture56HypercubeMaximumDensity",
+  "reviewer_operation": "site-review-i-Eq9SVVmpCtloprarDvA6-eMqEq2-C7G7r-AjFiXqM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete frozen statement and each definition in the frozen README against §2, the §4.1 upper bound and Conjecture 5.6 on p. 21. The clauses cover the k and d quantifiers, ordinary board, all full signed lines, forbidden near-lines, inclusion maximality, cardinality maximum over the saturated family and real density equality. The paper writes d ∈ ℕ, and the registered target records the positive-dimensional interpretation supported by its line partition. The original maximum-density equality is the target even though the archived strict counterexample refutes it at a permitted pair.",
+  "source_digest": "4cfe8a8876fa347ca1fc647dee0b68b392290202ce22e54bcca867af8c9f3ff0",
+  "target_id": "proposition"
+}
