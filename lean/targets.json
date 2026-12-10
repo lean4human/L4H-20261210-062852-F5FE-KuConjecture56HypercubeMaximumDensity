@@ -24,6 +24,30 @@
           "value": "这条猜想询问，在完整对角线也约束配置的情况下，每个普通超立方体是否都能达到由轴平行线推出的密度上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero would have a singleton board with no full lines, so the frozen positive-dimensional convention is material. For k = 2 the only configuration is empty, and in dimension one there is a single underlying full line.",
+        "correspondence": {
+          "conclusion": "A saturated finset attains a cardinality at least as large as every saturated finset and has real density equal to one minus two over k.",
+          "correspondence": "Incrementing each Fin k label recovers the paper’s integer coordinates. The line filter enforces two omissions, and dividing every saturated cardinality by the same positive k^d preserves the maximum.",
+          "definitions": "Definitions 2.1, 2.2, 2.4 and 2.6 give the near-line prohibition, signed ordinary lines, inclusion-maximal saturation and the maximum of the resulting density spectrum.",
+          "hypotheses": "The frozen scope has integer k at least two and positive integer dimension d. Section 4.1’s full-line partition justifies the positive-dimensional reading of the paper’s natural-number notation.",
+          "reviewer": "site-review-i-Eq9SVVmpCtloprarDvA6-eMqEq2-C7G7r-AjFiXqM",
+          "scope": "This is the general ordinary-hypercube maximum-density conjecture in positive dimensions. The toric and infinite grid conjectures, the minimum-density classification and the published partial attainment cases have their own coordinates.",
+          "source_statement": "Ku, Monochromatic k in a row, arXiv:2606.12880v1, §5.1.2 p. 21, Conjecture 5.6, asks whether the largest saturated density of the ordinary hypercube equals one minus two over k for every admitted pair."
+        },
+        "dependencies": "The frozen target imports Mathlib. The source definitions and the §4.1 line partition explain its meaning. TrureTuring’s pinned counterexample is used by the separate disproof candidate.",
+        "domains": "Natural k and d under the stated bounds, points Fin d → Fin k, integer starts and signed directions, finite sets of points, and real-valued ratios.",
+        "evidence": {
+          "audit_sha256": "c817a84b4ce6488f5451f825f45388df2d0f6b83933c423741befe7181b5dd97",
+          "owner_pull_request": 1,
+          "proposal_sha256": "40277ab673de00eac916910006a28f72ebacea4ae5dd3077382651b1dff0c2b7"
+        },
+        "nonvacuity": "The admitted boards include (3,3). Each configuration family is nonempty because it contains the empty set, and finiteness yields an attained maximum that is saturated.",
+        "preparer": "site-publication-899623bded9eba4cf7674a303a03d932a57d04df",
+        "reviewer": "site-review-i-Eq9SVVmpCtloprarDvA6-eMqEq2-C7G7r-AjFiXqM",
+        "source_sha256": "4cfe8a8876fa347ca1fc647dee0b68b392290202ce22e54bcca867af8c9f3ff0",
+        "target_digest": "6f0eb576b83e8a2e45d32297d07c33c618c7ac3262ede03b3c04bf9aa6316f1e"
+      },
       "source": {
         "authors": [
           "Kuo-Han Ku"
@@ -34,7 +58,7 @@
         "revision": "899623bded9eba4cf7674a303a03d932a57d04df",
         "sha256": "4cfe8a8876fa347ca1fc647dee0b68b392290202ce22e54bcca867af8c9f3ff0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f0eb576b83e8a2e45d32297d07c33c618c7ac3262ede03b3c04bf9aa6316f1e"
     }
   }

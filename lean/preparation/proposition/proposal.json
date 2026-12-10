@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $k\\ge 2$ and every positive integer dimension $d$",
+      "id": "parameters",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k → ∀ d : ℕ, 1 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $B=[k]^d=\\{1,\\ldots,k\\}^d$.",
+      "id": "ordinary-board",
+      "lean_fragment": "abbrev KuHypercube.Point (k d : ℕ) := Fin d → Fin k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A full $k$-line is $\\{p+tv: t=0,\\ldots,k-1\\}\\subseteq B$, with $p\\in B$ and $v\\in\\{-1,0,1\\}^d\\setminus\\{0\\}$, using integer coordinates.",
+      "id": "full-lines",
+      "lean_fragment": "def KuHypercube.ValidLine (k d : ℕ) (s v : Fin d → ℤ) : Prop :=\n  (∃ i, v i ≠ 0) ∧ (∀ i, v i = -1 ∨ v i = 0 ∨ v i = 1) ∧\n  ∀ t : Fin k, ∀ i, 1 ≤ s i + t.val * v i ∧ s i + t.val * v i ≤ k\n\ndef KuHypercube.OnLine {k d : ℕ} (a : KuHypercube.Point k d) (s v : Fin d → ℤ) : Prop :=\n  ∃ t : Fin k, ∀ i, (a i).val + (1 : ℤ) = s i + t.val * v i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A near $k$-line is any $(k-1)$-element subset of a full $k$-line. A configuration $S\\subseteq B$ contains no such subset, so every full line has at least two points outside $S$.",
+      "id": "near-line-avoidance",
+      "lean_fragment": "exact ∀ s v, KuHypercube.ValidLine k d s v →\n    (S.filter (fun a => KuHypercube.OnLine a s v)).card ≤ k - 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A configuration is saturated if it is maximal under inclusion.",
+      "id": "saturation",
+      "lean_fragment": "KuHypercube.IsConfiguration S ∧\n    ∀ T : Finset (KuHypercube.Point k d), KuHypercube.IsConfiguration T → S ⊆ T → T = S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\mathcal S_k(B)$ is the family of saturated configurations, then $D(k,B)=\\max_{S\\in\\mathcal S_k(B)}\\frac{|S|}{k^d}$.",
+      "id": "attained-maximum",
+      "lean_fragment": "∃ S : Finset (KuHypercube.Point k d), KuHypercube.IsSaturated S ∧\n      (∀ T : Finset (KuHypercube.Point k d), KuHypercube.IsSaturated T → T.card ≤ S.card) ∧\n      (S.card : ℝ) / (k : ℝ) ^ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 2$ and every positive integer dimension $d$, the maximum density of a saturated configuration for monochromatic $k$-in-a-row on the ordinary board $[k]^d$ is conjectured to satisfy $D(k,[k]^d)=1-\\frac{2}{k}$.",
+      "id": "density-equality",
+      "lean_fragment": "(S.card : ℝ) / (k : ℝ) ^ d = 1 - 2 / (k : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-899623bded9eba4cf7674a303a03d932a57d04df",
+  "reading": {
+    "en": {
+      "contribution": "The target represents the finite ordinary board with integer line incidence and a two-omission constraint, then explicitly requires a saturated cardinality maximizer whose real density attains the proposed value.",
+      "credit": "Kuo-Han Ku proposed Conjecture 5.6 and gave partial attainment results in arXiv:2606.12880v1. The fixed TrureTuring declarations give the subsequent strict counterexample at k = 3 and d = 3.",
+      "motivation": "Partitioning an ordinary hypercube into full axis lines gives the upper bound of one minus two over k. The conjecture asks whether that density can be attained under all the signed line constraints in every positive dimension.",
+      "statement": "For every integer $k\\ge 2$ and every positive integer dimension $d$, the maximum density of a saturated configuration for monochromatic $k$-in-a-row on the ordinary board $[k]^d$ is conjectured to satisfy $D(k,[k]^d)=1-\\frac{2}{k}$.",
+      "title": "Ku's Conjecture 5.6 on maximum density in ordinary hypercubes"
+    },
+    "zh": {
+      "contribution": "目标用整数坐标定义普通棋盘的整线，通过计数实现每条线至少留两个点，再显式要求一个按包含关系饱和且基数最大的配置取到猜想密度。",
+      "credit": "Kuo-Han Ku 在 arXiv:2606.12880v1 提出猜想 5.6，并给出部分参数下达到上界的构造。TrureTuring 的固定形式化证明给出 k 与 d 均为三时的严格反例。",
+      "motivation": "把普通超立方体划分为完整的轴向线可得最大饱和密度上界一减去二除以 k。猜想询问，在正维棋盘的所有带符号方向的线都施加约束时，能否总达到该上界。",
+      "statement": "对每个整数 $k\\ge 2$ 和每个正整数维数 $d$，猜想普通棋盘 $[k]^d$ 上单色 $k$ 连珠的饱和配置满足最大密度等式 $D(k,[k]^d)=1-\\frac{2}{k}$。",
+      "title": "Ku 猜想 5.6（普通超立方体的最大饱和密度）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062852-F5FE-KuConjecture56HypercubeMaximumDensity",
+  "review_scope": {
+    "boundary_cases": "Dimension zero would have a singleton board with no full lines, so the frozen positive-dimensional convention is material. For k = 2 the only configuration is empty, and in dimension one there is a single underlying full line.",
+    "correspondence": {
+      "conclusion": "A saturated finset attains a cardinality at least as large as every saturated finset and has real density equal to one minus two over k.",
+      "correspondence": "Incrementing each Fin k label recovers the paper’s integer coordinates. The line filter enforces two omissions, and dividing every saturated cardinality by the same positive k^d preserves the maximum.",
+      "definitions": "Definitions 2.1, 2.2, 2.4 and 2.6 give the near-line prohibition, signed ordinary lines, inclusion-maximal saturation and the maximum of the resulting density spectrum.",
+      "hypotheses": "The frozen scope has integer k at least two and positive integer dimension d. Section 4.1’s full-line partition justifies the positive-dimensional reading of the paper’s natural-number notation.",
+      "reviewer": "site-review-i-Eq9SVVmpCtloprarDvA6-eMqEq2-C7G7r-AjFiXqM",
+      "scope": "This is the general ordinary-hypercube maximum-density conjecture in positive dimensions. The toric and infinite grid conjectures, the minimum-density classification and the published partial attainment cases have their own coordinates.",
+      "source_statement": "Ku, Monochromatic k in a row, arXiv:2606.12880v1, §5.1.2 p. 21, Conjecture 5.6, asks whether the largest saturated density of the ordinary hypercube equals one minus two over k for every admitted pair."
+    },
+    "dependencies": "The frozen target imports Mathlib. The source definitions and the §4.1 line partition explain its meaning. TrureTuring’s pinned counterexample is used by the separate disproof candidate.",
+    "domains": "Natural k and d under the stated bounds, points Fin d → Fin k, integer starts and signed directions, finite sets of points, and real-valued ratios.",
+    "nonvacuity": "The admitted boards include (3,3). Each configuration family is nonempty because it contains the empty set, and finiteness yields an attained maximum that is saturated.",
+    "preparer": "site-publication-899623bded9eba4cf7674a303a03d932a57d04df",
+    "reviewer": "site-review-i-Eq9SVVmpCtloprarDvA6-eMqEq2-C7G7r-AjFiXqM",
+    "source_sha256": "4cfe8a8876fa347ca1fc647dee0b68b392290202ce22e54bcca867af8c9f3ff0",
+    "target_digest": "6f0eb576b83e8a2e45d32297d07c33c618c7ac3262ede03b3c04bf9aa6316f1e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kuo-Han Ku"
+    ],
+    "locator": "arXiv:2606.12880v1, §5.1.2, Conjecture 5.6, printed and PDF p. 21.",
+    "path": "README.md",
+    "prior_credit": "Kuo-Han Ku gives the upper bound $1-\\frac{2}{k}$ in §4.1 and describes constructions attaining it in §5.1.2 for $d=2$ and when $k$ is even with $k/2$ coprime to $d!$. The fixed TrureTuring formalization gives $D(3,[3]^3)\\le \\frac{8}{27}<\\frac13$, which refutes the universal equality.",
+    "revision": "899623bded9eba4cf7674a303a03d932a57d04df",
+    "sha256": "4cfe8a8876fa347ca1fc647dee0b68b392290202ce22e54bcca867af8c9f3ff0"
+  },
+  "source_digest": "4cfe8a8876fa347ca1fc647dee0b68b392290202ce22e54bcca867af8c9f3ff0",
+  "sources": {
+    "README.md": {
+      "sha256": "4cfe8a8876fa347ca1fc647dee0b68b392290202ce22e54bcca867af8c9f3ff0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A board point uses zero-based labels for the coordinates in the paper. -/\nabbrev KuHypercube.Point (k d : ℕ) := Fin d → Fin k\n\n/-- A full ordinary line uses a nonzero signed unit direction and stays inside the board. -/\ndef KuHypercube.ValidLine (k d : ℕ) (s v : Fin d → ℤ) : Prop :=\n  (∃ i, v i ≠ 0) ∧ (∀ i, v i = -1 ∨ v i = 0 ∨ v i = 1) ∧\n  ∀ t : Fin k, ∀ i, 1 ≤ s i + t.val * v i ∧ s i + t.val * v i ≤ k\n\ndef KuHypercube.OnLine {k d : ℕ} (a : KuHypercube.Point k d) (s v : Fin d → ℤ) : Prop :=\n  ∃ t : Fin k, ∀ i, (a i).val + (1 : ℤ) = s i + t.val * v i\n\n/-- A configuration leaves at least two points unselected on each full line. -/\nnoncomputable def KuHypercube.IsConfiguration {k d : ℕ}\n    (S : Finset (KuHypercube.Point k d)) : Prop := by\n  classical\n  exact ∀ s v, KuHypercube.ValidLine k d s v →\n    (S.filter (fun a => KuHypercube.OnLine a s v)).card ≤ k - 2\n\n/-- Saturation means maximality under inclusion among configurations. -/\ndef KuHypercube.IsSaturated {k d : ℕ} (S : Finset (KuHypercube.Point k d)) : Prop :=\n  KuHypercube.IsConfiguration S ∧\n    ∀ T : Finset (KuHypercube.Point k d), KuHypercube.IsConfiguration T → S ⊆ T → T = S\n\n/-- A saturated maximizer attains the conjectured real density. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k → ∀ d : ℕ, 1 ≤ d →\n    ∃ S : Finset (KuHypercube.Point k d), KuHypercube.IsSaturated S ∧\n      (∀ T : Finset (KuHypercube.Point k d), KuHypercube.IsSaturated T → T.card ≤ S.card) ∧\n      (S.card : ℝ) / (k : ℝ) ^ d = 1 - 2 / (k : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "6f0eb576b83e8a2e45d32297d07c33c618c7ac3262ede03b3c04bf9aa6316f1e"
+  },
+  "target_id": "proposition"
+}
